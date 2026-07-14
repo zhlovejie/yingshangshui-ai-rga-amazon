@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #f4f6fb;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f7f9fc;
+  --app-panel: #eef4ff;
+  --app-text: #172033;
+  --app-text-muted: #667085;
+  --app-border: #d9e2f1;
+  --app-shadow: 0 18px 50px rgba(16, 24, 40, 0.08);
+  --app-danger-bg: #fff1f1;
+  --app-danger-border: #ffd4d4;
+  --app-danger-text: #842029;
+  --app-focus: #2563eb;
+  --rag-bg: #ffffff;
+  --rag-sidebar: #f7f9fc;
+  --rag-surface: #ffffff;
+  --rag-ai: #f4f6fa;
+  --rag-user: #2563eb;
+  --rag-text: #172033;
+  --rag-muted: #7a8699;
+  --rag-border: #d9e2f1;
+}
+
+:root[data-theme="dark"] {
+  --app-bg: #0f172a;
+  --app-surface: #151f32;
+  --app-surface-muted: #1d2a42;
+  --app-panel: #18243a;
+  --app-text: #e6edf7;
+  --app-text-muted: #a8b3c7;
+  --app-border: #2d3b55;
+  --app-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+  --app-danger-bg: #351b22;
+  --app-danger-border: #70414b;
+  --app-danger-text: #ffb9c3;
+  --app-focus: #60a5fa;
+  --rag-bg: #111827;
+  --rag-sidebar: #0f172a;
+  --rag-surface: #172033;
+  --rag-ai: #1d2a42;
+  --rag-user: #2563eb;
+  --rag-text: #e6edf7;
+  --rag-muted: #a8b3c7;
+  --rag-border: #2d3b55;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-page {
+  min-height: 100vh;
+  padding: 20px clamp(16px, 3vw, 40px) 32px;
+  background: var(--app-bg);
+}
+
+.app-header {
+  width: min(1440px, 100%);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  color: var(--app-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-segment-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 18px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+
+.file-import-panel {
+  margin-top: 8px;
+  padding: 20px;
+  border: 1px solid var(--app-danger-border);
+  border-radius: 8px;
+  background: var(--app-danger-bg);
+}
+
+.file-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.file-upload-card {
+  position: relative;
+  min-height: 104px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
+}
+
+.file-upload-empty {
+  width: 100%;
+  min-height: 104px;
+}
+
+.file-upload-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: var(--app-text);
+  font-size: 17px;
+  font-weight: 600;
+  pointer-events: none;
+  text-align: center;
+}
+
+.file-upload-name {
+  color: var(--app-text);
+}
+
+.app-muted {
+  color: var(--app-text-muted);
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-gray-50 {
+  background-color: var(--app-surface-muted) !important;
+}
+
+[data-theme="dark"] .text-gray-800,
+[data-theme="dark"] .text-gray-900 {
+  color: var(--app-text) !important;
+}
+
+[data-theme="dark"] .text-gray-500,
+[data-theme="dark"] .text-gray-400 {
+  color: var(--app-text-muted) !important;
+}
+
+[data-theme="dark"] .text-green-800 {
+  color: #86efac !important;
+}
+
+[data-theme="dark"] .text-orange-800 {
+  color: #fdba74 !important;
+}
+
+[data-theme="dark"] .text-red-800,
+[data-theme="dark"] .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+[data-theme="dark"] .ant-table-wrapper .ant-table-thead > tr > th {
+  color: var(--app-text-muted) !important;
+}
+
+[data-theme="dark"] .ant-table-summary {
+  background: var(--app-surface-muted) !important;
+}
+
+[data-theme="dark"] .ant-drawer-content,
+[data-theme="dark"] .ant-drawer-header {
+  background: var(--app-surface) !important;
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app-actions {
+    justify-content: flex-start;
+  }
+
+  .file-upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    padding: 12px;
+  }
+}
+
+
